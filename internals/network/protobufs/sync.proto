@@ -1,0 +1,6 @@
+message Sync {
+  string action = "sync";
+  string type = "SET";
+  string key = "key";
+  string value = "value";
+}

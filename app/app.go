@@ -1,9 +1,11 @@
 package app
 
 import (
-	"kvstore/internals/network"
-	"net"
 	"fmt"
+	"kvstore/config"
+	"kvstore/internals/network"
+	"kvstore/internals/parsers"
+	"net"
 )
 
 type App struct {
@@ -11,10 +13,10 @@ type App struct {
 	peers []network.Peer
 }
 
-func NewApp(config Config) *App {
+func NewApp(config config.Config) *App {
 	return &App{
 		connection: network.Connection{
-			config: config
+			Config: config,
 		},
 		peers: []network.Peer{},
 	}
@@ -43,6 +45,9 @@ func (app *App) HandleConnection(conn net.Conn) {
 			return
 		}
 
-		fmt.Printf("Received:%s\n", buffer[:n])
+		payload := buffer[:n]
+		parsedPayload := parsers.NewParse(payload)
+		parsedPayload.Parse()
+		fmt.Println(parsedPayload)
 	}
 }

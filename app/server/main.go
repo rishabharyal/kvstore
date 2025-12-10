@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"kvstore/config"
 	"kvstore/app"
 	"os"
 	"strings"
@@ -10,7 +11,7 @@ import (
 
 func main() {
 
-	config := app.Config{
+	config := config.Config{
 		Port: 0,
 	}
 

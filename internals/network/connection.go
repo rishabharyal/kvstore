@@ -2,22 +2,23 @@ package network
 
 import (
 	"fmt"
-	"kvstore/app"
+	"kvstore/config"
 	"net"
+	"strconv"
 )
 
 type Connection struct {
-	config app.Config
+	Config config.Config
 }
 
 func (c *Connection) Listen(callback func(net.Conn))  error {
-	listener, err := net.Listen("tcp", c.config.Address+ ":" + c.config.Port)
+	listener, err := net.Listen("tcp", c.Config.Address+ ":" + strconv.Itoa(c.Config.Port))
 	if err != nil {
 		return err
 	}
 	defer listener.Close()
 
-	fmt.Println("Server is listening on port 8080")
+	fmt.Println("Server listening on " + c.Config.Address+ ":" + strconv.Itoa(c.Config.Port))
 
 	for {
 		conn, err := listener.Accept()
