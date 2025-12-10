@@ -1,0 +1,9 @@
+{
+    "port": 8078,
+    "address": "localhost",
+    "peers": [
+        "localhost:8079",
+        "localhost:8080"
+    ]
+}
+
